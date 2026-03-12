@@ -10,12 +10,12 @@ import org.apache.ftpserver.ftplet.User;
 import com.azure.storage.blob.BlobContainerClient;
 import com.github.ghostofthecode.blob.AzureBlobFileContainer;
 
-public class AzureBlobFileSystemFactory implements FileSystemFactory {
+public class AzureBlobFtpFileSystemFactory implements FileSystemFactory {
 
     private final String rootPrefix;
     private final BlobContainerClient blobContainerClient;
 
-    public AzureBlobFileSystemFactory(BlobContainerClient blobContainerClient, String rootPrefix) {
+    public AzureBlobFtpFileSystemFactory(BlobContainerClient blobContainerClient, String rootPrefix) {
         this.blobContainerClient = Objects.requireNonNull(blobContainerClient);
         this.rootPrefix = Objects.requireNonNull(rootPrefix);
     }
@@ -25,7 +25,7 @@ public class AzureBlobFileSystemFactory implements FileSystemFactory {
         var blobFileContainer = new AzureBlobFileContainer(blobContainerClient, rootPrefix);
         blobFileContainer.init();
 
-        return new AzureBlobFileSystemView(user, blobFileContainer);
+        return new AzureBlobFtpFileSystemView(user, blobFileContainer);
     }
 
 }

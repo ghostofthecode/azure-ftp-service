@@ -35,7 +35,7 @@ public class AzureBlobFileTest {
     static final String FILE_CONTENTS = "test contents";
 
     @Container
-    static AzuriteContainer azurite = new AzuriteContainer(DockerImageName.parse("mcr.microsoft.com/azure-storage/azurite:3.35.0")) {
+    static AzuriteContainer azurite = new AzuriteContainer(DockerImageName.parse("mcr.microsoft.com/azure-storage/azurite:3.35.0")){
         public AzuriteContainer withCommand(String command) { // TODO move to upstream
             return super.withCommand(command + " --skipApiVersionCheck");
         };
