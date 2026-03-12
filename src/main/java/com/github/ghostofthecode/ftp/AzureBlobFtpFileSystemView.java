@@ -8,7 +8,7 @@ import org.apache.ftpserver.ftplet.User;
 
 import com.github.ghostofthecode.blob.AzureBlobFileContainer;
 
-public class AzureBlobFileSystemView implements FileSystemView {
+public class AzureBlobFtpFileSystemView implements FileSystemView {
 
     static final String ROOT_PATH = "/";
 
@@ -17,7 +17,7 @@ public class AzureBlobFileSystemView implements FileSystemView {
 
     volatile String workingDirectory = ROOT_PATH; // TODO check what if to have empty root workingdirectory
 
-    public AzureBlobFileSystemView(User user, AzureBlobFileContainer fileContainer) {
+    public AzureBlobFtpFileSystemView(User user, AzureBlobFileContainer fileContainer) {
         this.user = Objects.requireNonNull(user);
         this.fileContainer = Objects.requireNonNull(fileContainer);
     }
